@@ -13,6 +13,8 @@ export default function ImageUploader({
   folder: string;
   images: string[];
   onChange: (urls: string[]) => void;
+
+  //commit by yatin
 }) {
   const [uploading, setUploading] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
