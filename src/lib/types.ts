@@ -11,6 +11,9 @@ export const PERMISSION_MODULES = [
   'staff',
   'reports',
   'settings',
+  'content',
+  'gallery',
+  'notifications',
 ] as const;
 export type PermissionModule = (typeof PERMISSION_MODULES)[number];
 
@@ -134,5 +137,51 @@ export interface PlanTripRequest {
   budget?: number;
   status: string;
   message: string;
+  createdAt: string;
+}
+
+// ---------- Website / app content ----------
+export type HeroKind = 'scene-mountain' | 'scene-temple' | 'image';
+export interface HeroSlide {
+  _id?: string;
+  kind: HeroKind;
+  image?: string;
+  eyebrow?: string;
+  title?: string;
+  highlight?: string;
+  subtitle?: string;
+  ctaLabel?: string;
+  ctaLink?: string;
+  isActive?: boolean;
+  order?: number;
+}
+export interface Stat { _id?: string; icon: string; value: number; suffix?: string; label: string }
+export interface Founder { _id?: string; name: string; role: string; bio?: string; photo?: string; phone?: string; instagram?: string; order?: number }
+export interface Testimonial { _id?: string; name: string; place?: string; text: string; rating?: number }
+export interface Destination { _id?: string; name: string; location?: string; image: string }
+export interface SiteContent {
+  brand: { name: string; tagline: string; logo?: string };
+  heroSlides: HeroSlide[];
+  heroIntervalMs: number;
+  stats: Stat[];
+  about: { heading: string; intro: string; story: string; mission: string; coverImage?: string };
+  founders: Founder[];
+  testimonials: Testimonial[];
+  destinations: Destination[];
+  contact: { phone: string; whatsapp: string; email: string; address?: string; mapLink?: string; instagram?: string; facebook?: string; youtube?: string };
+}
+export interface GalleryItem { _id: string; image: string; caption?: string; location?: string; category?: string; order?: number; isActive: boolean }
+export interface AppNotification {
+  _id: string;
+  title: string;
+  body?: string;
+  image?: string;
+  type: 'new-trip' | 'offer' | 'update' | 'general';
+  refType?: string;
+  refId?: string;
+  link?: string;
+  isActive: boolean;
+  pushStatus: 'skipped' | 'sent' | 'failed';
+  pushInfo?: string;
   createdAt: string;
 }

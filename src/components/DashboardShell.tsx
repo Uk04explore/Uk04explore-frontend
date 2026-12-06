@@ -20,6 +20,9 @@ import {
   Menu,
   Map,
   UserCheck,
+  LayoutTemplate,
+  Images,
+  BellRing,
 } from 'lucide-react';
 import { useAuth } from '@/lib/auth-context';
 import type { PermissionModule } from '@/lib/types';
@@ -35,6 +38,9 @@ const navItems: { href: string; label: string; icon: any; module: PermissionModu
   { href: '/hotels', label: 'Hotels', icon: Hotel, module: 'hotels' },
   { href: '/messages', label: 'Messages', icon: MessageSquare, module: 'messages' },
   { href: '/clients', label: 'Our Clients', icon: UserCheck, module: 'messages' },
+  { href: '/content', label: 'Website & App Content', icon: LayoutTemplate, module: 'content' },
+  { href: '/gallery', label: 'Gallery', icon: Images, module: 'gallery' },
+  { href: '/notifications', label: 'Notifications', icon: BellRing, module: 'notifications' },
   { href: '/staff', label: 'Staff & Access', icon: Users, module: 'staff' },
   { href: '/settings', label: 'Settings', icon: Settings, module: 'settings' },
 ];
@@ -69,7 +75,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
             <span>UK04</span> <span className="bg-gradient-to-r from-brand-500 via-accent-500 to-brand-500 bg-clip-text text-transparent">Admin</span>
           </span>
         </div>
-        <nav className="space-y-1 p-3">
+        <nav className="max-h-[calc(100vh-4rem)] space-y-1 overflow-y-auto p-3">
           {visibleItems.map((item) => {
             const Icon = item.icon;
             const active = pathname === item.href;

@@ -13,6 +13,7 @@ const MODULE_LABELS: Record<PermissionModule, string> = {
   dashboard: 'Dashboard', vehicles: 'Fleet / Vehicles', routes: 'Daily Services', privateCab: 'Private Cab',
   tourPackages: 'Tour Packages', religiousTours: 'Religious Tours', hotels: 'Hotels', bookings: 'Bookings & Trip Requests',
   messages: 'Messages', staff: 'Staff & Access', reports: 'Reports', settings: 'Settings',
+  content: 'Website & App Content', gallery: 'Gallery', notifications: 'Notifications',
 };
 
 const empty = { name: '', email: '', phone: '', password: '', permissions: [] as PermissionModule[], isActive: true };
